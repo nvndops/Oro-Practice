@@ -1,0 +1,49 @@
+{% block _footer_menu_widget %}
+    {% set attr = layout_attr_defaults(attr, {
+        '~class': ' information-nav__list'
+    }) %}
+    {% set child_attr = layout_attr_defaults(child_attr, {
+        '~class': ' information-nav__item'
+    }) %}
+    {% set link_attr = layout_attr_defaults(link_attr, {
+        '~class': ' information-nav__item-content no-decoration'
+    }) %}
+
+    {% if item.displayed and item.extras.isAllowed %}
+        {% apply spaceless %}
+            {% for child in item.children %}
+                {% if child.displayed and child.extras.isAllowed %}
+                    {% set label = child.extras.custom is defined and child.extras.custom == true ? child.label : child.label|trans %}
+                    {% set collapseOptions = {
+                        viewport: 'tablet-small',
+                        view: 'orofrontend/default/js/app/views/collapse-view',
+                        toggleAttrs: {
+                            'class': 'accordion-group__trigger',
+                            'data-text': label,
+                            'data-icon': 'chevron-down'
+                        },
+                        collapseAttrs: {
+                            'class': 'information-nav__collapse collapse'
+                        }
+                    } %}
+                    <section class="information-nav information-nav--responsive">
+                        <div>
+                            {% import '@OroUI/layouts/renderIcon.html.twig' as renderIcon %}
+                            {% set icon = child.extras.icon|default(null)%}
+                            {%- apply spaceless -%}
+                            <p class="h6 information-nav__title">
+                                {%- if icon -%}
+                                    {{ renderIcon.icon({name: icon}) }}
+                                {%- endif -%}
+                                {{- label -}}
+                            </p>
+                            {%- endapply -%}
+                            {% set item = child %}
+                            {{ block('menu_widget') }}
+                        </div>
+                    </section>
+                {% endif %}
+            {% endfor %}
+        {% endapply %}
+    {% endif %}
+{% endblock %}

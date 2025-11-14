@@ -1,0 +1,4 @@
+styles:
+    inputs:
+        - 'bundles/trainingcommercemenu/training/scss/styles.scss'
+    output: 'css/styles.css'
